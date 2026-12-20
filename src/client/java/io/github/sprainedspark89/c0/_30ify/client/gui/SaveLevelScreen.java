@@ -17,8 +17,8 @@ public final class SaveLevelScreen extends LoadLevelScreen {
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		if(this.minecraft.isDemo()) {
 			graphics.fillGradient(this.width / 2 - 80, 72, this.width / 2 + 80, 120, -536870912, -536870912);
 			graphics.centeredText(this.font, "Premium only!", this.width / 2, 80, 0xFF000000 + 16748688);
@@ -54,7 +54,7 @@ public final class SaveLevelScreen extends LoadLevelScreen {
 		for(Button level : levels) {
 			level.setMessage(level.getMessage());
 //			((Button)this.buttons.get(i2)).msg = level;
-			level.visible = true;
+			level.setVisible(true);
 //			((Button)this.buttons.get(i2)).visible = true;
 			level.active = !this.minecraft.isDemo();
 //			((Button)this.buttons.get(i2)).enabled = this.minecraft.user.hasPaid;

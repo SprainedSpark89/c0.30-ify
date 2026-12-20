@@ -60,14 +60,13 @@ public class ChatScreenMixin extends Screen { // Direct painful integration
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
-			final float a, CallbackInfo i) {
+	public void extractRenderState(final GuiGraphicsExtractor graphics, CallbackInfo i) {
 		if (C030IfyClient.classicGui) {
 			graphics.fill(2, this.height - 14, this.width - 2, this.height - 2,
 					this.minecraft.options.getBackgroundColor(Integer.MIN_VALUE));
 			this.minecraft.gui.hud.getChat().extractRenderState(graphics, this.font,
-					this.minecraft.gui.hud.getGuiTicks(), mouseX, mouseY, ChatComponent.DisplayMode.FOREGROUND, false);
-			super.extractRenderState(graphics, mouseX, mouseY, a);
+					this.minecraft.gui.hud.getGuiTicks(), ChatComponent.DisplayMode.FOREGROUND, false);
+			super.extractRenderState(graphics);
 			this.extractTabList(graphics);
 			i.cancel();
 		}
@@ -82,7 +81,8 @@ public class ChatScreenMixin extends Screen { // Direct painful integration
 		} else {
 			this.tabList.setVisible(true);
 			graphics.nextStratum();
-			this.tabList.extractRenderState(graphics, graphics.guiWidth(), scoreboard, displayObjective);
+			((PlayerTabOverlayAccessor) this.tabList).c030ify$extractContents(graphics, graphics.guiWidth(),
+				scoreboard, displayObjective);
 		}
 	}
 

@@ -12,16 +12,14 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-
 import io.github.sprainedspark89.c0._30ify.client.C030IfyClient;
 import io.github.sprainedspark89.c0._30ify.client.util.ClassicChunkUpdates;
 import io.github.sprainedspark89.c0._30ify.client.util.ClassicOptions;
 import net.minecraft.SharedConstants;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
 import net.minecraft.resources.Identifier;
@@ -68,24 +66,22 @@ public abstract class HudMixin {
 		return C030IfyClient.classicGui ? 22 : value;
 	}
 
-	@Redirect(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
-	private void c030ify$hideContextualBackground(ContextualBar bar, GuiGraphicsExtractor graphics,
-			DeltaTracker deltaTracker) {
+	@Redirect(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
+	private void c030ify$hideContextualBackground(ContextualBar bar, GuiGraphicsExtractor graphics) {
 		if (!C030IfyClient.classicGui) {
-			bar.extractBackground(graphics, deltaTracker);
+			bar.extractBackground(graphics);
 		}
 	}
 
-	@Redirect(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
-	private void c030ify$hideContextualBar(ContextualBar bar, GuiGraphicsExtractor graphics,
-			DeltaTracker deltaTracker) {
+	@Redirect(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
+	private void c030ify$hideContextualBar(ContextualBar bar, GuiGraphicsExtractor graphics) {
 		if (!C030IfyClient.classicGui) {
-			bar.extractRenderState(graphics, deltaTracker);
+			bar.extractRenderState(graphics);
 		}
 	}
 
-	@Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
-	private void c030ify$hideOffhandDecoration(GuiGraphicsExtractor graphics, RenderPipeline pipeline,
+	@Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+	private void c030ify$hideOffhandDecoration(GuiGraphicsExtractor graphics, GuiPipeline pipeline,
 			Identifier sprite, int x, int y, int width, int height) {
 		if (C030IfyClient.classicGui
 				&& (sprite.equals(HOTBAR_OFFHAND_LEFT_SPRITE) || sprite.equals(HOTBAR_OFFHAND_RIGHT_SPRITE))) {
@@ -142,8 +138,7 @@ public abstract class HudMixin {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("TAIL"))
-	private void c030ify$renderClassicDebugText(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker,
-			CallbackInfo ci) {
+	private void c030ify$renderClassicDebugText(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (!C030IfyClient.classicGui || ((Hud)(Object)this).isHidden()) {
 			return;
 		}
@@ -204,7 +199,7 @@ public abstract class HudMixin {
 
 	@Inject(method = "extractSlot", at = @At("HEAD"), cancellable = true)
 	private void extractSlot(final GuiGraphicsExtractor graphics, final int x, final int y,
-			final DeltaTracker deltaTracker, final Player player, final ItemStack itemStack, final int seed,
+			final Player player, final ItemStack itemStack, final int seed,
 			CallbackInfo ci) {
 
 		if (C030IfyClient.classicGui && player.getOffhandItem() == itemStack) {

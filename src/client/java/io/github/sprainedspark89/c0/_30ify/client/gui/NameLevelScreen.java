@@ -55,12 +55,12 @@ public final class NameLevelScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		graphics.fillGradient(0, 0, this.width, this.height, 1610941696, -1607454624);
 	}
 
 @Override
-public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+public void extractRenderState(final GuiGraphicsExtractor graphics) {
 //		fillGradient(0, 0, this.width, this.height, 1610941696, -1607454624);
 	graphics.centeredText(this.font, this.title, this.width / 2, 40, 0xFFFFFFFF);
 	int i3 = this.width / 2 - 100;
@@ -68,7 +68,7 @@ public void extractRenderState(final GuiGraphicsExtractor graphics, final int mo
 	graphics.fill(i3 - 1, i4 - 1, i3 + 200 + 1, i4 + 20 + 1, -6250336);
 	graphics.fill(i3, i4, i3 + 200, i4 + 20, 0xFF000000);
 	graphics.text(this.font, this.name + (this.counter / 6 % 2 == 0 ? "_" : ""), i3 + 4, i4 + 6, 0xFF000000 + 14737632);
-	super.extractRenderState(graphics, mouseX, mouseY, a);
+	super.extractRenderState(graphics);
 }
 
 	@Override

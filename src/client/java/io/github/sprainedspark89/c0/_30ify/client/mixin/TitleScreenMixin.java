@@ -20,7 +20,7 @@ public class TitleScreenMixin extends Screen {
 	}
 
 	@Inject(method = "extractBackground", at = @At("HEAD"))
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a, CallbackInfo i) {
+	public void extractBackground(final GuiGraphicsExtractor graphics, CallbackInfo i) {
 		graphics.fillGradient(0, 0, this.width, this.height, 1610941696, -1607454624);
 	}
 

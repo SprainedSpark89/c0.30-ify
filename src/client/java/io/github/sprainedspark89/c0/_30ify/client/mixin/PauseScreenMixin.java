@@ -33,11 +33,11 @@ public class PauseScreenMixin extends Screen {
 	}
 
 	@Inject(
-		    method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+		    method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
 		    at = @At("HEAD"
 		    ), cancellable = true
 		)
-		private void redirectMenuBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a, CallbackInfo i) {
+		private void redirectMenuBackground(final GuiGraphicsExtractor graphics, CallbackInfo i) {
 		if (this.showPauseMenu) {
 			if (this.minecraft.gui.screen() == this) {
 				this.extractBlurredBackground(graphics);

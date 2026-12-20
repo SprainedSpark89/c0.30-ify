@@ -53,15 +53,15 @@ public final class NewLevelScreen extends Screen {
 //	}
 
 @Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		graphics.fillGradient(0, 0, this.width, this.height, 1610941696, -1607454624);
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
 //		fillGradient(0, 0, this.width, this.height, 1610941696, -1607454624);
 		graphics.centeredText(this.font, "Generate new level", this.width / 2, 40, 0xFFFFFFFF);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

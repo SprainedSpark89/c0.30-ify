@@ -39,6 +39,7 @@
 		"OptionsScreenMixin",
 		"OptionsSubScreenMixin",
 		"PauseScreenMixin",
+		"PlayerTabOverlayAccessor",
 		"PlayerTabOverlayMixin",
 		"ScreenMixin",
 		"ScreenAccessor",

@@ -24,7 +24,7 @@ public abstract class EditBoxMixin {
 	}
 
 	@Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
-	private void c030ify$renderPrompt(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick,
+	private void c030ify$renderPrompt(GuiGraphicsExtractor graphics,
 			CallbackInfo ci) {
 		if (!this.c030ify$isChatInput()) {
 			return;
@@ -35,7 +35,7 @@ public abstract class EditBoxMixin {
 	}
 
 	@Inject(method = "extractWidgetRenderState", at = @At("TAIL"))
-	private void c030ify$renderPromptT(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick,
+	private void c030ify$renderPromptT(GuiGraphicsExtractor graphics,
 			CallbackInfo ci) {
 		if (!this.c030ify$isChatInput()) {
 			return;
