@@ -16,7 +16,7 @@ public final class DeathScreenClassic extends Screen {
 	}
 
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		graphics.fillGradient(0, 0, this.width, this.height, 1615855616, -1602211792);
 	}
 
@@ -36,14 +36,14 @@ public final class DeathScreenClassic extends Screen {
 //	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
 //		fillGradient(0, 0, this.width, this.height, 1615855616, -1602211792);
 		graphics.pose().pushMatrix();
 		graphics.pose().scale(2F);
 		graphics.centeredText(this.font, "Game over!", this.width / 2 / 2, 30, 0xFFFFFFFF);
 		graphics.pose().popMatrix();
 		graphics.centeredText(this.font, "Score: §e" + this.minecraft.player.getScore(), this.width / 2, 100, 0xFFFFFFFF);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

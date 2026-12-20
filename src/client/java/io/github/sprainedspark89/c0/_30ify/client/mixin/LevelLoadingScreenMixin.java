@@ -10,12 +10,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 @Mixin(LevelLoadingScreen.class)
 public abstract class LevelLoadingScreenMixin extends Screen {
@@ -43,8 +42,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 	}
 
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void c0_30ify$renderClassicLoadingScreen(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-			float partialTick, CallbackInfo ci) {
+	private void c0_30ify$renderClassicLoadingScreen(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		ScreenAccessor screen = (ScreenAccessor) this;
 
 		int width = screen.c0_30ify$getWidth();
@@ -64,7 +62,7 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 		int barTop = yCenter + 16;
 
 		graphics.fill(barLeft, barTop, barLeft + 100, barTop + 2, 0xFF808080);
-		graphics.fill(barLeft, barTop, barLeft + Math.round(Mth.clamp(progress, 0.0F, 1.0F) * 100), barTop + 2,
+		graphics.fill(barLeft, barTop, barLeft + Math.round(Math.clamp(progress, 0.0F, 1.0F) * 100), barTop + 2,
 				0xFF80FF80);
 
 		ci.cancel();
@@ -72,11 +70,10 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 
 	@Override
 	@Overwrite
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int
-			mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		float u = this.width / 32,
 				v = this.height / 32;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, DIRT, 0, 0, u, v, this.width,
+		graphics.blit(GuiPipeline.TEXTURED, DIRT, 0, 0, u, v, this.width,
 				this.height,
 				32, 32, 0xFF404040);
 	}

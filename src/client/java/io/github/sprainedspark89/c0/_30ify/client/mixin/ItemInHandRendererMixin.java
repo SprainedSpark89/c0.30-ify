@@ -20,16 +20,18 @@ import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public class ItemInHandRendererMixin {
-	@Inject(at = @At("HEAD"), method = "renderPlayerArm", cancellable = true)
+	@Inject(at = @At("HEAD"), method = "submitPlayerArm", cancellable = true)
 	private void arms(final PoseStack poseStack,
 			SubmitNodeCollector submitNodeCollector,
 			int lightCoords,
 			float inverseArmHeight,
 			float attackValue,
+			InteractionHand hand,
 			HumanoidArm arm, PlayerRenderState playerRenderState, CallbackInfo info) {
 //		AvatarRenderer<AbstractClientPlayer> renderer =
 //			    Minecraft.getInstance()

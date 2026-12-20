@@ -23,7 +23,7 @@ public abstract class PlayerTabOverlayMixin {
 	@Shadow
 	private Minecraft minecraft;
 
-	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
+	@Inject(method = "extractContents", at = @At("HEAD"), cancellable = true)
 	private void c030ify$renderClassicPlayerList(GuiGraphicsExtractor graphics, int screenWidth, Scoreboard scoreboard,
 			Objective displayObjective, CallbackInfo ci) {
 		if (!C030IfyClient.classicGui) {

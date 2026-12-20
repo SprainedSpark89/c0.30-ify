@@ -4,9 +4,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -30,16 +30,15 @@ public abstract class GenericMessageScreenMixin extends Screen {
 
 	@Override
 	@Overwrite
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		float u = this.width / 32,
 				v = this.height / 32;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, DIRT, 0, 0, u, v, this.width, this.height,
+		graphics.blit(GuiPipeline.TEXTURED, DIRT, 0, 0, u, v, this.width, this.height,
 				32, 32, 0xFF404040);
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
-			final float a) {
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
 		int i8 = this.width * 240 / this.height;
 		int i3 = this.height * 240 / this.height;
 		String lastWord = this.titleCase(this.title.getString().split(" ")[this.title.getString().split(" ").length - 1]);

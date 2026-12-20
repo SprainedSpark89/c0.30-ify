@@ -20,12 +20,12 @@ public abstract class ScreenMixin extends AbstractContainerEventHandler implemen
 	public int width;
 
 	@Overwrite
-	protected void extractPanorama(final GuiGraphicsExtractor graphics, final float a) {
+	protected void extractPanorama(final GuiGraphicsExtractor graphics) {
 
 	}
 
 	@Redirect(
-		    method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+		    method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
 		    at = @At(
 		        value = "INVOKE",
 		        target = "Lnet/minecraft/client/gui/screens/Screen;extractMenuBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
@@ -36,7 +36,7 @@ public abstract class ScreenMixin extends AbstractContainerEventHandler implemen
 		}
 
 	@Redirect(
-		    method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+		    method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
 		    at = @At(
 		        value = "INVOKE",
 		        target = "Lnet/minecraft/client/gui/screens/Screen;extractTransparentBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"

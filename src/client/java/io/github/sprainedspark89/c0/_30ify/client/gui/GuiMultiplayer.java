@@ -108,7 +108,7 @@ public class GuiMultiplayer extends Screen {
 	}
 
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		graphics.fillGradient(0, 0, this.width, this.height, 1610941696, -1607454624);
 	}
 
@@ -125,7 +125,7 @@ public class GuiMultiplayer extends Screen {
 //	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
 //		this.drawDefaultBackground();
 		if(!inviteCodeMode) {
 			graphics.centeredText(this.font, "External level", this.width / 2, this.height / 4 - 60 + 20, 0xFFFFFF + 0xFF000000);
@@ -157,7 +157,7 @@ public class GuiMultiplayer extends Screen {
 			display = this.ipText;
 		}
 		graphics.text(this.font, display + (this.updateCounter / 6 % 2 == 0 ? "_" : ""), i4 + 4, i5 + (b7 - 8) / 2, 14737632 + 0xFF000000);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 
 	@Override

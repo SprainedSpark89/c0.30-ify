@@ -1,11 +1,11 @@
 package io.github.sprainedspark89.c0._30ify.client.gui; // from indev!
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -64,8 +64,7 @@ public class GuiMainTitle extends Screen {
 	//
 	// }
 	@Override
-	public void extractBackground(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
-			final float a) {
+	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		// GL11.glDisable(GL11.GL_LIGHTING);
 		// GL11.glDisable(GL11.GL_FOG);
 		// Tessellator tessellator3 = Tessellator.instance; // there's no more
@@ -76,7 +75,7 @@ public class GuiMainTitle extends Screen {
 		// GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 		float u = this.width / 32,
 				v = this.height / 32 + updateCounter;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, DIRT, 0, 0, u, v, this.width, this.height,
+		graphics.blit(GuiPipeline.TEXTURED, DIRT, 0, 0, u, v, this.width, this.height,
 				32, 32, 0xFF404040);
 		// tessellator3.startDrawingQuads();
 		// tessellator3.setColorOpaque_I(4210752);
@@ -92,8 +91,7 @@ public class GuiMainTitle extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY,
-			final float a) {
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
 		// logo
 		// GL11.glBindTexture(GL11.GL_TEXTURE_2D,
 		// this.mc.renderEngine.getTexture("/gui/logo.png")); // likely should change to
@@ -103,7 +101,7 @@ public class GuiMainTitle extends Screen {
 		// graphics.fillGradient((this.width - 256) / 2, 30, 0, 0, 256, 49);
 		// original 256x256, modern 1024x256, want to use 753x143, originates from
 		// minecraft.net in 2009
-		graphics.blit(RenderPipelines.GUI_TEXTURED, LOGO, (this.width - 256) / 2, 30, 0.0F, 0.0F, 256, 256 * 143 / 753, 256, 256 * 143 / 753);
+		graphics.blit(GuiPipeline.TEXTURED, LOGO, (this.width - 256) / 2, 30, 0.0F, 0.0F, 256, 256 * 143 / 753, 256, 256 * 143 / 753);
 		// this.drawTexturedModalRect((this.width - 256) / 2, 30, 0, 0, 256, 49);
 		graphics.pose().pushMatrix();
 		// GL11.glPushMatrix();
@@ -125,7 +123,7 @@ public class GuiMainTitle extends Screen {
 		graphics.text(font, string5, this.width - this.font.width(string5) - 2, this.height - 10, 0xFFFFFFFF);
 		// b(this.fontRenderer, string5, this.width -
 		// this.fontRenderer.getStringWidth(string5) - 2, this.height - 10, 0xFFFFFF);
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+		super.extractRenderState(graphics);
 	}
 
 	// should implement something like this to actually escape the fake titlescreen

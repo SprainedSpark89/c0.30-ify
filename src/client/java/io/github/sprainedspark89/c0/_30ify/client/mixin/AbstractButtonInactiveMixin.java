@@ -26,7 +26,7 @@ public abstract class AbstractButtonInactiveMixin extends AbstractWidget.WithIna
 
         MutableComponent styledMessage = message.copy()
             .setStyle(message.getStyle().withColor(
-                button.isHoveredOrFocused() && button.active && button.visible
+                (button.isHovered() || button.isFocused()) && button.active && button.isVisible()
                     ? TextColor.YELLOW
                     : TextColor.WHITE
             ));
